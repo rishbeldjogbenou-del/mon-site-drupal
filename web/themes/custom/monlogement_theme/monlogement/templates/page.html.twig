@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * Template page générique - MonLogement
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{ head_title }}
+  {{ head }}
+  {{ styles }}
+</head>
+<body{{ attributes }}>
+  {{ page_top }}
+
+  <header class="site-header">
+    <a href="{{ path('<front>') }}" class="site-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+      </div>
+      Mon<span>Logement</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/mon-site-drupal/web/logements">Logements</a>
+      <a href="/mon-site-drupal/web/comment-ca-marche">Comment ça marche</a>
+      {% if logged_in %}
+        <a href="/mon-site-drupal/web/mon-compte">Mon compte</a>
+      {% else %}
+        <a href="/mon-site-drupal/web/user/login">Connexion</a>
+      {% endif %}
+      <a href="/mon-site-drupal/web/deposer-annonce" class="btn-primary">Déposer une annonce</a>
+    </nav>
+  </header>
+
+  {% if page.highlighted %}
+    {{ page.highlighted }}
+  {% endif %}
+
+  <main class="section">
+    <div class="section-inner">
+      <h1>{{ page.content['#title'] ?? '' }}</h1>
+      {{ page.content }}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <div class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+      </div>
+      MonLogement
+    </div>
+    <p>© 2025 MonLogement — Tous droits réservés</p>
+  </footer>
+
+  {{ page_bottom }}
+  {{ scripts }}
+</body>
+</html>

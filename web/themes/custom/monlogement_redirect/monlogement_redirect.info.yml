@@ -1,0 +1,5 @@
+name: MonLogement Redirect
+type: module
+description: Redirection après connexion selon le rôle
+core_version_requirement: ^10
+package: Custom

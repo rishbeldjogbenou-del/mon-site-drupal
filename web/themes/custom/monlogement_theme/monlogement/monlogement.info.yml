@@ -1,0 +1,18 @@
+name: MonLogement
+type: theme
+description: 'Thème personnalisé pour MonLogement - Plateforme de logement étudiant'
+package: Custom
+core_version_requirement: ^10
+base theme: false
+
+libraries:
+  - monlogement/global-styling
+  - monlogement/global-scripts
+
+regions:
+  header: 'En-tête'
+  primary_menu: 'Menu principal'
+  hero: 'Hero'
+  content: 'Contenu'
+  sidebar: 'Sidebar'
+  footer: 'Pied de page'

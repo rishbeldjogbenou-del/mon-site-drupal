@@ -1,0 +1,14 @@
+global-styling:
+  version: VERSION
+  css:
+    theme:
+      css/style.css: {}
+  dependencies:
+    - core/normalize
+
+global-scripts:
+  version: VERSION
+  js:
+    js/main.js: {}
+  dependencies:
+    - core/drupal

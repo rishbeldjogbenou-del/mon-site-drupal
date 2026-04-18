@@ -1,0 +1,10 @@
+# Drupal
+web/sites/default/settings.php
+web/sites/default/files/
+
+# Composer
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db

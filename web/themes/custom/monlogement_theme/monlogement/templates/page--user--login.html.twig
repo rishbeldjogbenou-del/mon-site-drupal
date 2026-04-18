@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ head_title|safe_join(' | ') }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB; --blue-dark: #1E3A5F; --blue-light: #EFF6FF;
+    --text: #0F172A; --text-muted: #64748B; --border: #E2E8F0;
+    --bg: #F8FAFF; --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+  .btn-main { background: var(--blue); color: var(--white); border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+
+  .page-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 2.5rem; }
+
+  .login-card { background: var(--white); border-radius: 24px; border: 1px solid var(--border); padding: 48px; width: 100%; max-width: 440px; box-shadow: 0 4px 32px rgba(37,99,235,0.07); }
+
+  .login-logo { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 8px; }
+  .login-logo-icon { width: 42px; height: 42px; background: var(--blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .login-logo span { color: var(--blue); }
+
+  .login-title { text-align: center; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 6px; margin-top: 24px; }
+  .login-sub { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+
+  .login-card .form-item { margin-bottom: 18px; }
+  .login-card label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 7px; }
+  .login-card input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--white); font-family: inherit; outline: none; transition: border-color 0.2s; }
+  .login-card input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+  .btn-login { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 8px; transition: background 0.2s; }
+  .btn-login:hover { background: #1D4ED8; }
+
+  .login-footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+  .login-footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider span { font-size: 13px; color: var(--text-muted); }
+
+  .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .role-tab { border: 2px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .role-tab.active { border-color: var(--blue); background: var(--blue-light); }
+  .role-tab-icon { font-size: 22px; margin-bottom: 4px; }
+  .role-tab-label { font-size: 13px; font-weight: 600; color: var(--text); }
+
+  footer { background: #0F172A; padding: 28px 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #fff; }
+  footer p { font-size: 13px; color: #475569; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="{{ path('<front>') }}" class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    Mon<span>Logement</span>
+  </a>
+  <div class="nav-links">
+    <a href="/mon-site-drupal/web/logements">Logements</a>
+    <a href="/mon-site-drupal/web/comment-ca-marche">Comment ça marche</a>
+    <a href="/mon-site-drupal/web/dashboard-proprietaire" class="btn-main">Déposer une annonce</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      Mon<span>Logement</span>
+    </div>
+
+    <h1 class="login-title">Bon retour ! 👋</h1>
+    <p class="login-sub">Connectez-vous à votre espace personnel</p>
+
+    <div class="role-tabs">
+      <div class="role-tab active">
+        <div class="role-tab-icon">🎓</div>
+        <div class="role-tab-label">Étudiant</div>
+      </div>
+      <div class="role-tab">
+        <div class="role-tab-icon">🏠</div>
+        <div class="role-tab-label">Propriétaire</div>
+      </div>
+    </div>
+
+    {{ page.content }}
+
+    <div class="login-footer">
+      Pas encore de compte ? <a href="/mon-site-drupal/web/user/register">Créer un compte</a>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>ou</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="{{ path('<front>') }}" style="font-size:14px;color:var(--text-muted);text-decoration:none;">← Retour à l'accueil</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <div style="width:28px;height:28px;background:#2563EB;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    MonLogement
+  </div>
+  <p>© 2025 MonLogement — Tous droits réservés</p>
+</footer>
+
+<style>
+  #user-login-form { }
+  #user-login-form .form-item { margin-bottom: 18px; }
+  #user-login-form label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 7px; }
+  #user-login-form input[type="text"],
+  #user-login-form input[type="password"] { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--white); font-family: inherit; outline: none; transition: border-color 0.2s; }
+  #user-login-form input[type="text"]:focus,
+  #user-login-form input[type="password"]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  #user-login-form .form-actions input[type="submit"] { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 8px; transition: background 0.2s; }
+  #user-login-form .form-actions input[type="submit"]:hover { background: #1D4ED8; }
+  #user-login-form .form-item--pass-description { display: none; }
+  .form-item__description { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+</style>
+
+</body>
+</html>

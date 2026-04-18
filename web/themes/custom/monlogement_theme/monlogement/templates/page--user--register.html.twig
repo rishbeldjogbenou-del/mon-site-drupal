@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ head_title|safe_join(' | ') }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB; --blue-dark: #1E3A5F; --blue-light: #EFF6FF;
+    --text: #0F172A; --text-muted: #64748B; --border: #E2E8F0;
+    --bg: #F8FAFF; --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+  .btn-main { background: var(--blue); color: var(--white); border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+
+  .page-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 2.5rem; }
+
+  .register-card { background: var(--white); border-radius: 24px; border: 1px solid var(--border); padding: 48px; width: 100%; max-width: 480px; box-shadow: 0 4px 32px rgba(37,99,235,0.07); }
+
+  .register-logo { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 8px; }
+  .register-logo-icon { width: 42px; height: 42px; background: var(--blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .register-logo span { color: var(--blue); }
+
+  .register-title { text-align: center; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 6px; margin-top: 24px; }
+  .register-sub { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+
+  .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .role-tab { border: 2px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .role-tab.active { border-color: var(--blue); background: var(--blue-light); }
+  .role-tab-icon { font-size: 24px; margin-bottom: 5px; }
+  .role-tab-label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .role-tab-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .register-card .form-item { margin-bottom: 18px; }
+  .register-card label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 7px; }
+  .register-card input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--white); font-family: inherit; outline: none; transition: border-color 0.2s; }
+  .register-card input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+  .btn-register { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 8px; transition: background 0.2s; }
+  .btn-register:hover { background: #1D4ED8; }
+
+  .register-footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+  .register-footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+  .benefits { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+  .benefits-title { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .benefit-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); margin-bottom: 6px; }
+  .benefit-check { width: 18px; height: 18px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  footer { background: #0F172A; padding: 28px 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #fff; }
+  footer p { font-size: 13px; color: #475569; }
+
+  /* Style du formulaire Drupal */
+  #user-register-form .form-item { margin-bottom: 18px; }
+  #user-register-form label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 7px; }
+  #user-register-form input[type="text"],
+  #user-register-form input[type="email"],
+  #user-register-form input[type="password"] { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--white); font-family: inherit; outline: none; transition: border-color 0.2s; }
+  #user-register-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  #user-register-form .form-actions input[type="submit"] { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 8px; transition: background 0.2s; }
+  #user-register-form .form-actions input[type="submit"]:hover { background: #1D4ED8; }
+  #user-register-form .password-strength,
+  #user-register-form .password-confirm { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .form-item__description { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: none; }
+ .form-item__description { display: none !important; }
+.form-item--mail .form-item__description { display: none !important; }
+.form-item--name .form-item__description { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="{{ path('<front>') }}" class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    Mon<span>Logement</span>
+  </a>
+  <div class="nav-links">
+    <a href="/mon-site-drupal/web/logements">Logements</a>
+    <a href="/mon-site-drupal/web/comment-ca-marche">Comment ça marche</a>
+    <a href="/mon-site-drupal/web/user/login" class="btn-main">Se connecter</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="register-card">
+    <div class="register-logo">
+      <div class="register-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      Mon<span>Logement</span>
+    </div>
+
+    <h1 class="register-title">Créer mon compte 🎉</h1>
+    <p class="register-sub">Rejoignez des milliers d'utilisateurs sur MonLogement</p>
+
+    <div class="role-tabs">
+      <div class="role-tab active">
+        <div class="role-tab-icon">🎓</div>
+        <div class="role-tab-label">Étudiant</div>
+        <div class="role-tab-desc">Je cherche un logement</div>
+      </div>
+      <div class="role-tab">
+        <div class="role-tab-icon">🏠</div>
+        <div class="role-tab-label">Propriétaire</div>
+        <div class="role-tab-desc">Je propose un logement</div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefits-title">Ce que vous obtenez</div>
+      <div class="benefit-item">
+        <div class="benefit-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>
+        Accès à tous les logements vérifiés
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>
+        Tableau de bord personnel
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>
+        Paiements sécurisés en ligne
+      </div>
+    </div>
+
+    {{ page.content }}
+
+    <div class="register-footer">
+      Déjà un compte ? <a href="/mon-site-drupal/web/user/login">Se connecter</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <div style="width:28px;height:28px;background:#2563EB;border-radius:7px;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    MonLogement
+  </div>
+  <p>© 2025 MonLogement — Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  monlogement_redirect.subscriber:
+    class: Drupal\monlogement_redirect\EventSubscriber\RedirectAfterLogin
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }

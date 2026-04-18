@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ head_title|safe_join(" | ") }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-dark: #1E3A5F;
+    --blue-light: #EFF6FF;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --bg: #F8FAFF;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--text); }
+
+  /* NAV */
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .btn-main { background: var(--blue); color: var(--white); border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn-main:hover { background: #1D4ED8; }
+
+  /* HERO */
+  .hero { background: var(--bg); padding: 80px 2.5rem 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .hero h1 { font-size: 42px; font-weight: 700; color: var(--blue-dark); line-height: 1.15; margin-bottom: 18px; }
+  .hero h1 span { color: var(--blue); }
+  .hero p { font-size: 16px; color: var(--text-muted); margin-bottom: 36px; line-height: 1.7; }
+  .hero-stats { display: flex; gap: 36px; }
+  .hstat strong { display: block; font-size: 24px; font-weight: 700; color: var(--blue); }
+  .hstat span { font-size: 12px; color: var(--text-muted); }
+  .search-card { background: var(--white); border-radius: 20px; border: 1px solid var(--border); padding: 32px; box-shadow: 0 4px 24px rgba(37,99,235,0.07); }
+  .search-card h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 24px; }
+  .field { margin-bottom: 18px; }
+  .field label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 7px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .field input, .field select { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 14px; color: var(--text); background: var(--white); font-family: inherit; outline: none; transition: border-color 0.2s; }
+  .field input:focus, .field select:focus { border-color: var(--blue); }
+  .fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-search { width: 100%; background: var(--blue); color: var(--white); border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 4px; transition: background 0.2s; }
+  .btn-search:hover { background: #1D4ED8; }
+
+  /* SECTIONS */
+  .section { padding: 72px 2.5rem; max-width: 1200px; margin: 0 auto; }
+  .section-alt { background: var(--bg); padding: 72px 2.5rem; }
+  .section-alt .inner { max-width: 1200px; margin: 0 auto; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .section-head h2 { font-size: 28px; font-weight: 700; color: var(--text); }
+  .section-head a { color: var(--blue); font-size: 14px; text-decoration: none; font-weight: 600; }
+  .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(37,99,235,0.1); }
+  .card-img { height: 180px; background: var(--bg); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .card-type { position: absolute; top: 12px; left: 12px; background: var(--blue-light); color: #1D4ED8; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .card-body { padding: 18px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .card-loc { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; margin-bottom: 14px; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  .price { font-size: 18px; font-weight: 700; color: var(--blue); }
+  .price small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .surface { font-size: 12px; color: var(--text-muted); background: var(--bg); padding: 4px 9px; border-radius: 6px; }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .feat-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 32px; }
+  .feat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .feat-card h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .feat-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* CITIES */
+  .cities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+  .city-card { border-radius: 18px; overflow: hidden; position: relative; height: 210px; display: flex; align-items: flex-end; padding: 22px; cursor: pointer; transition: transform 0.2s; }
+  .city-card:hover { transform: scale(1.02); }
+  .city-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 60%); }
+  .city-info { position: relative; z-index: 1; }
+  .city-info h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .city-info p { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .city-count { position: absolute; top: 14px; right: 14px; z-index: 1; background: rgba(255,255,255,0.18); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+
+  /* OWNER */
+  .owner-wrap { padding: 0 2.5rem 72px; }
+  .owner-section { background: var(--blue-dark); border-radius: 24px; padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .owner-text h2 { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+  .owner-text p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.8; }
+  .check-list { list-style: none; margin-bottom: 36px; }
+  .check-list li { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .ck { width: 22px; height: 22px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .btn-white { background: #fff; color: var(--blue-dark); border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+  .btn-white:hover { opacity: 0.9; }
+  .owner-visual { background: rgba(255,255,255,0.06); border-radius: 18px; height: 300px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+
+  /* FOOTER */
+  footer { background: #0F172A; padding: 44px 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #fff; }
+  footer p { font-size: 13px; color: #475569; }
+
+  @media (max-width: 900px) {
+    .hero, .owner-section { grid-template-columns: 1fr; }
+    .cards-grid, .features-grid, .cities-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cards-grid, .features-grid, .cities-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .hero { padding: 48px 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="{{ path('<front>') }}" class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    Mon<span>Logement</span>
+  </a>
+  <div class="nav-links">
+    <a href="/mon-site-drupal/web/logements">Logements</a>
+    <a href="/mon-site-drupal/web/comment-ca-marche">Comment ça marche</a>
+    <a href="/mon-site-drupal/web/user/login">Mon compte</a>
+    <button class="btn-main" onclick="window.location='/mon-site-drupal/web/dashboard-proprietaire'">Déposer une annonce</button>
+  </div>
+</nav>
+
+<div style="background: var(--bg)">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Votre logement étudiant,<br><span>trouvé en quelques clics</span></h1>
+      <p>MonLogement vous connecte avec des milliers de propriétaires vérifiés partout en France. Simple, rapide et sécurisé.</p>
+      <div class="hero-stats">
+        <div class="hstat"><strong>12 000+</strong><span>Logements</span></div>
+        <div class="hstat"><strong>50+</strong><span>Villes</span></div>
+        <div class="hstat"><strong>98%</strong><span>Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="search-card">
+      <h3>Trouver un logement</h3>
+      <div class="field">
+        <label>Ville</label>
+        <input type="text" placeholder="Paris, Lyon, Bordeaux...">
+      </div>
+      <div class="fields-row">
+        <div class="field">
+          <label>Type</label>
+          <select><option>Tous types</option><option>Studio</option><option>T1</option><option>T2</option><option>Colocation</option></select>
+        </div>
+        <div class="field">
+          <label>Budget max</label>
+          <input type="text" placeholder="800 €">
+        </div>
+      </div>
+      <button class="btn-search">Rechercher des logements</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <h2>Logements mis en avant</h2>
+    <a href="/mon-site-drupal/web/logements">Voir tous les logements →</a>
+  </div>
+  <p class="section-sub">Sélection de logements vérifiés pour étudiants</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-img" style="background:#DBEAFE"><span class="card-type">Studio</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Studio meublé — Quartier Latin</div>
+        <div class="card-loc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          Paris 5e
+        </div>
+        <div class="card-footer"><span class="price">750 €<small>/mois</small></span><span class="surface">25 m²</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#DCFCE7"><span class="card-type">T2</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">T2 moderne avec balcon</div>
+        <div class="card-loc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          Lyon 3e
+        </div>
+        <div class="card-footer"><span class="price">650 €<small>/mois</small></span><span class="surface">45 m²</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#FEF9C3"><span class="card-type">T1</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">T1 rénové proche université</div>
+        <div class="card-loc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          Marseille 13e
+        </div>
+        <div class="card-footer"><span class="price">550 €<small>/mois</small></span><span class="surface">32 m²</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:#FCE7F3"><span class="card-type">Colocation</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F9A8D4" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Colocation 4 chambres</div>
+        <div class="card-loc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          Toulouse
+        </div>
+        <div class="card-footer"><span class="price">450 €<small>/mois</small></span><span class="surface">18 m²</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-alt">
+  <div class="inner">
+    <div style="text-align:center; margin-bottom: 8px">
+      <h2 style="font-size:28px;font-weight:700;color:var(--text)">Pourquoi choisir MonLogement ?</h2>
+    </div>
+    <p class="section-sub" style="text-align:center">Une plateforme pensée pour les étudiants et les propriétaires</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#EFF6FF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Propriétaires vérifiés</h3>
+        <p>Tous nos propriétaires sont vérifiés et leurs logements sont contrôlés avant publication.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#F0FDF4">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Paiements sécurisés</h3>
+        <p>Vos paiements sont protégés. Payez en ligne en toute sécurité via notre plateforme.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon" style="background:#FFF7ED">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3>Support 7j/7</h3>
+        <p>Notre équipe est disponible tous les jours pour répondre à vos questions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head">
+    <h2>Villes populaires</h2>
+    <a href="#">Explorer toutes les villes →</a>
+  </div>
+  <p class="section-sub">Les grandes villes étudiantes de France</p>
+  <div class="cities-grid">
+    <div class="city-card" style="background:linear-gradient(135deg,#1E40AF,#3B82F6)">
+      <div class="city-overlay"></div>
+      <span class="city-count">1 250 logements</span>
+      <div class="city-info"><h3>Paris</h3><p>Île-de-France</p></div>
+    </div>
+    <div class="city-card" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">
+      <div class="city-overlay"></div>
+      <span class="city-count">890 logements</span>
+      <div class="city-info"><h3>Lyon</h3><p>Auvergne-Rhône-Alpes</p></div>
+    </div>
+    <div class="city-card" style="background:linear-gradient(135deg,#0F4C75,#0EA5E9)">
+      <div class="city-overlay"></div>
+      <span class="city-count">750 logements</span>
+      <div class="city-info"><h3>Marseille</h3><p>Provence-Alpes-Côte d'Azur</p></div>
+    </div>
+    <div class="city-card" style="background:linear-gradient(135deg,#1B4332,#16A34A)">
+      <div class="city-overlay"></div>
+      <span class="city-count">620 logements</span>
+      <div class="city-info"><h3>Toulouse</h3><p>Occitanie</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="owner-wrap">
+  <div class="owner-section">
+    <div class="owner-text">
+      <h2>Vous êtes propriétaire ?</h2>
+      <p>Publiez votre annonce gratuitement et gérez toutes vos demandes depuis votre espace personnel.</p>
+      <ul class="check-list">
+        <li><div class="ck"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>Gestion simplifiée des demandes</li>
+        <li><div class="ck"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>Paiements sécurisés en ligne</li>
+        <li><div class="ck"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>Statistiques et tableau de bord</li>
+        <li><div class="ck"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>Annonce gratuite et illimitée</li>
+      </ul>
+      <button class="btn-white" onclick="window.location='/mon-site-drupal/web/dashboard-proprietaire'">Déposer mon annonce gratuitement</button>
+    </div>
+    <div class="owner-visual">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+    MonLogement
+  </div>
+  <p>© 2025 MonLogement — Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

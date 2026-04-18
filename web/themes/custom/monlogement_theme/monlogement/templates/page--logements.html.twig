@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ head_title|safe_join(' | ') }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-dark: #1E3A5F;
+    --blue-light: #EFF6FF;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --bg: #F8FAFF;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--text); }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .btn-main { background: var(--blue); color: var(--white); border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; text-decoration: none; }
+  .btn-main:hover { background: #1D4ED8; }
+
+  .page-header { background: var(--bg); padding: 48px 2.5rem 36px; }
+  .page-header h1 { font-size: 32px; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+  .page-header p { font-size: 15px; color: var(--text-muted); }
+
+  .filters { background: var(--white); border-bottom: 1px solid var(--border); padding: 16px 2.5rem; display: flex; gap: 12px; align-items: center; }
+  .filter-select { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 14px; color: var(--text); background: var(--white); font-family: inherit; outline: none; cursor: pointer; }
+  .filter-select:focus { border-color: var(--blue); }
+  .filter-input { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 14px; color: var(--text); background: var(--white); font-family: inherit; outline: none; }
+  .filter-input:focus { border-color: var(--blue); }
+  .btn-filter { background: var(--blue); color: #fff; border: none; padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+  .content { padding: 40px 2.5rem; max-width: 1200px; margin: 0 auto; }
+  .results-count { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  .results-count strong { color: var(--text); }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; text-decoration: none; display: block; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(37,99,235,0.1); }
+  .card-img { height: 180px; background: var(--bg); display: flex; align-items: center; justify-content: center; position: relative; }
+  .card-type { position: absolute; top: 12px; left: 12px; background: var(--blue-light); color: #1D4ED8; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .card-body { padding: 18px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .card-loc { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; margin-bottom: 14px; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  .price { font-size: 18px; font-weight: 700; color: var(--blue); }
+  .price small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .surface { font-size: 12px; color: var(--text-muted); background: var(--bg); padding: 4px 9px; border-radius: 6px; }
+ 
+.block-views-blocklogements-page-1 > div,
+.view-logements,
+.view-content {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 22px !important;
+}
+.views-row { display: contents !important; }
+.cards-grid { display: block !important; }
+
+  footer { background: #0F172A; padding: 44px 2.5rem; display: flex; justify-content: space-between; align-items: center; margin-top: 72px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #fff; }
+  footer p { font-size: 13px; color: #475569; }
+
+  @media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="{{ path('<front>') }}" class="logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    Mon<span>Logement</span>
+  </a>
+  <div class="nav-links">
+    <a href="/mon-site-drupal/web/logements">Logements</a>
+    <a href="/mon-site-drupal/web/comment-ca-marche">Comment ça marche</a>
+    <a href="/mon-site-drupal/web/user/login">Mon compte</a>
+    <a href="/mon-site-drupal/web/dashboard-proprietaire" class="btn-main">Déposer une annonce</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Tous les logements</h1>
+  <p>Trouvez le logement idéal parmi nos annonces vérifiées</p>
+</div>
+
+<div class="filters">
+  <input type="text" class="filter-input" placeholder="Ville...">
+  <select class="filter-select">
+    <option>Tous types</option>
+    <option>Studio</option>
+    <option>T1</option>
+    <option>T2</option>
+    <option>Colocation</option>
+  </select>
+  <input type="text" class="filter-input" placeholder="Budget max...">
+  <button class="btn-filter">Rechercher</button>
+</div>
+
+<div class="content">
+ <p class="results-count"><strong>Logements disponibles</strong></p>
+<div class="cards-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+  {{ page.content }}
+</div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon" style="width:32px;height:32px;background:#2563EB;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </div>
+    MonLogement
+  </div>
+  <p>© 2025 MonLogement — Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
